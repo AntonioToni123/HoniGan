@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dange6cni38g7"]
+
+[ext_resource type="Texture2D" uid="uid://cno8r0gd5q1sw" path="res://PNG/chao.png" id="1_hmqtd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5rhws"]
+size = Vector2(32, 32)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=877959748]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=941955913]
+texture = ExtResource("1_hmqtd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2047274991]
+shape = SubResource("RectangleShape2D_5rhws")

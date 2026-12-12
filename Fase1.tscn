@@ -1,0 +1,31 @@
+[gd_scene format=4 uid="uid://by288a88xb5sc"]
+
+[ext_resource type="PackedScene" uid="uid://dange6cni38g7" path="res://Chao.tscn" id="1_coe7y"]
+[ext_resource type="PackedScene" uid="uid://bwcwsk7wx2v6i" path="res://Player.tscn" id="2_3jppy"]
+[ext_resource type="PackedScene" uid="uid://bbm52v0kffqa4" path="res://MasterCam.tscn" id="3_3jppy"]
+[ext_resource type="PackedScene" uid="uid://bkl1c8l3fo0nk" path="res://luvas.tscn" id="4_oge7e"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_3jppy"]
+scenes/1/scene = ExtResource("1_coe7y")
+
+[sub_resource type="TileSet" id="TileSet_5rhws"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetScenesCollectionSource_3jppy")
+
+[node name="Node2D" type="Node2D" unique_id=1359469691]
+
+[node name="CharacterBody2D" parent="." unique_id=1298059452 node_paths=PackedStringArray("Luvas") instance=ExtResource("2_3jppy")]
+position = Vector2(15, 29)
+Luvas = NodePath("../Luvas")
+
+[node name="Camera2D" parent="." unique_id=1052960165 node_paths=PackedStringArray("Player") instance=ExtResource("3_3jppy")]
+Player = NodePath("../CharacterBody2D")
+suavidade = 5.0
+deathzone = Vector2(64, 64)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1345463022]
+tile_map_data = PackedByteArray("AAD9/wIAAAAAAAAAAQD+/wIAAAAAAAAAAQD//wIAAAAAAAAAAQAAAAIAAAAAAAAAAQABAAIAAAAAAAAAAQACAAIAAAAAAAAAAQADAAIAAAAAAAAAAQAEAAIAAAAAAAAAAQAFAAIAAAAAAAAAAQAGAAIAAAAAAAAAAQAHAAIAAAAAAAAAAQAIAAIAAAAAAAAAAQAJAAIAAAAAAAAAAQAKAAIAAAAAAAAAAQALAAIAAAAAAAAAAQA=")
+tile_set = SubResource("TileSet_5rhws")
+
+[node name="Luvas" parent="." unique_id=1795090709 instance=ExtResource("4_oge7e")]
+position = Vector2(7, 24)

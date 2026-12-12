@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://bkl1c8l3fo0nk"]
+
+[ext_resource type="Texture2D" uid="uid://crhxabbus4uoc" path="res://PNG/Punk2.png" id="1_gdp7m"]
+[ext_resource type="Script" uid="uid://dt38ask6cfckp" path="res://Luva.cs" id="1_v1ynn"]
+[ext_resource type="Texture2D" uid="uid://bu27vrqusbki1" path="res://PNG/Punk1.png" id="2_v1ynn"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tbnc3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_gdp7m")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbnc3"]
+size = Vector2(16, 15)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uvuvv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_v1ynn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_bww4u"]
+resource_name = "Ataque1UraUra"
+length = 1.4333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Luva1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333333, 1.3333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(8, 14), Vector2(-113, 89.8716), Vector2(228, 54.871597)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Luva2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6333333, 1.4333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-22, -36), Vector2(-105.962494, 64), Vector2(235.0375, 29)]
+}
+
+[sub_resource type="Animation" id="Animation_ap2ay"]
+resource_name = "Ataque1UraUraRes"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Luva2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.43333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(235.0375, 29), Vector2(-31, -40)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Luva1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.43333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(228, 54.871597), Vector2(3, 15)]
+}
+
+[sub_resource type="Animation" id="Animation_jws8k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Luva1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-12, 12)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Luva2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-105.962494, 64)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jws8k"]
+_data = {
+&"Ataque1UraUra": SubResource("Animation_bww4u"),
+&"Ataque1UraUraRes": SubResource("Animation_ap2ay"),
+&"RESET": SubResource("Animation_jws8k")
+}
+
+[node name="Luvas" type="Node2D" unique_id=1795090709]
+
+[node name="Luva1" type="Node2D" parent="." unique_id=2042514345 node_paths=PackedStringArray("Dad")]
+z_index = 1
+position = Vector2(-12, 12)
+script = ExtResource("1_v1ynn")
+offeset_base = Vector2(8, 14)
+Dad = NodePath("..")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Luva1" unique_id=1606369449]
+sprite_frames = SubResource("SpriteFrames_tbnc3")
+
+[node name="Area2D" type="Area2D" parent="Luva1" unique_id=2030020187]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Luva1/Area2D" unique_id=1583950123]
+position = Vector2(3, 1.5)
+shape = SubResource("RectangleShape2D_tbnc3")
+
+[node name="Luva2" type="Node2D" parent="." unique_id=906693570 node_paths=PackedStringArray("Dad")]
+position = Vector2(-105.962494, 64)
+script = ExtResource("1_v1ynn")
+offeset_base = Vector2(-22, -36)
+Dad = NodePath("..")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Luva2" unique_id=385242051]
+sprite_frames = SubResource("SpriteFrames_uvuvv")
+
+[node name="Area2D" type="Area2D" parent="Luva2" unique_id=159302343]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Luva2/Area2D" unique_id=1575919836]
+position = Vector2(3, 1.5)
+shape = SubResource("RectangleShape2D_tbnc3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=774047339]
+libraries/ = SubResource("AnimationLibrary_jws8k")
